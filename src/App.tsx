@@ -77,6 +77,7 @@ import {
 } from './lib/cloudSync';
 import { FlatGrid } from './components/FlatGrid';
 import { VehicleDirectory } from './components/VehicleDirectory';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAControls';
 import {
   BackupRestoreModal,
   ExpensesModal,
@@ -833,8 +834,9 @@ export default function App() {
             </button>
           </nav>
 
-          {/* Zone 3: Theme + Primary Account / Cloud Sync Action */}
+          {/* Zone 3: Install App + Theme + Primary Account / Cloud Sync Action */}
           <div className="flex items-center gap-2 shrink-0">
+            <PWAInstallButton compact onInstalled={() => showToast('App installed!')} />
             <button
               type="button"
               onClick={() => setDark((d) => !d)}
@@ -1243,6 +1245,7 @@ export default function App() {
                   Backup
                 </button>
               </div>
+              <PWAInstallButton onInstalled={() => showToast('App installed!')} />
             </div>
           </aside>
         </div>
@@ -1313,6 +1316,9 @@ export default function App() {
           onToast={showToast}
         />
       )}
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineIndicator />
 
       {/* Toast Notification */}
       {toastMsg && (
