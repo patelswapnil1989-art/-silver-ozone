@@ -1,0 +1,458 @@
+{
+  "entities": {
+    "Society": {
+      "title": "Society",
+      "description": "Society maintenance configuration and receipt counter for a collector.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the authenticated user who owns this society workspace.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "society": {
+          "type": "string",
+          "description": "Society or block name (e.g. E Block).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "amt": {
+          "type": "number",
+          "description": "Default monthly maintenance amount in INR."
+        },
+        "col": {
+          "type": "string",
+          "description": "Collector name shown on receipts and PDFs.",
+          "maxLength": 80
+        },
+        "month": {
+          "type": "string",
+          "description": "Active maintenance month in YYYY-MM format.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "lang": {
+          "type": "string",
+          "description": "Language for WhatsApp receipts and PDF reports.",
+          "enum": ["en", "gu", "both"]
+        },
+        "pen": {
+          "type": "number",
+          "description": "Late payment penalty in INR."
+        },
+        "pdy": {
+          "type": "number",
+          "description": "Day of next month after which late penalty applies (1-31)."
+        },
+        "rc": {
+          "type": "number",
+          "description": "Running numeric counter for receipt numbers."
+        },
+        "floor": {
+          "type": "number",
+          "description": "Selected floor filter (0=All, 1..50=Specific floor)."
+        },
+        "instMode": {
+          "type": "string",
+          "description": "Instant tap payment mode.",
+          "enum": ["", "wa", "only"]
+        },
+        "groupName": {
+          "type": "string",
+          "description": "Optional WhatsApp group name used in polite parking notices.",
+          "maxLength": 80
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the society document was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the society document was last updated."
+        }
+      },
+      "required": [
+        "ownerId",
+        "society",
+        "amt",
+        "col",
+        "month",
+        "lang",
+        "pen",
+        "pdy",
+        "rc",
+        "floor",
+        "instMode",
+        "groupName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Flat": {
+      "title": "Flat",
+      "description": "Individual flat record created manually by floor and flat number, with optional owner and tenant details.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the collector who owns this flat record.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order index."
+        },
+        "floor": {
+          "type": "number",
+          "description": "Floor number (1-50)."
+        },
+        "no": {
+          "type": "string",
+          "description": "Flat number (e.g. E 101).",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "name": {
+          "type": "string",
+          "description": "Optional owner full name entered manually.",
+          "maxLength": 100
+        },
+        "ph": {
+          "type": "string",
+          "description": "Optional owner mobile number entered manually.",
+          "maxLength": 20
+        },
+        "type": {
+          "type": "string",
+          "description": "Occupancy status.",
+          "enum": ["Owner", "Rented"]
+        },
+        "tn": {
+          "type": "string",
+          "description": "Tenant name when rented.",
+          "maxLength": 100
+        },
+        "tp": {
+          "type": "string",
+          "description": "Tenant mobile number when rented.",
+          "maxLength": 20
+        },
+        "advRem": {
+          "type": "string",
+          "description": "Last advance-finished month for which reminder was sent (YYYY-MM or empty).",
+          "maxLength": 10
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "order",
+        "floor",
+        "no",
+        "name",
+        "ph",
+        "type",
+        "tn",
+        "tp",
+        "advRem",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Vehicle": {
+      "title": "Vehicle",
+      "description": "Resident vehicle and parking slot record linked to a flat.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the collector.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "flatNo": {
+          "type": "string",
+          "description": "Flat number associated with this vehicle.",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "regNo": {
+          "type": "string",
+          "description": "Vehicle registration / number plate.",
+          "minLength": 1,
+          "maxLength": 24
+        },
+        "vehicleType": {
+          "type": "string",
+          "description": "Vehicle category such as 2-Wheeler, 4-Wheeler, EV, or custom manual entry.",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "model": {
+          "type": "string",
+          "description": "Vehicle make, model, and color.",
+          "maxLength": 80
+        },
+        "slot": {
+          "type": "string",
+          "description": "Assigned parking slot or area.",
+          "maxLength": 40
+        },
+        "contactPhone": {
+          "type": "string",
+          "description": "Optional vehicle-specific contact mobile number for quick call/WhatsApp.",
+          "maxLength": 20
+        },
+        "notes": {
+          "type": "string",
+          "description": "Additional vehicle or parking notes.",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "flatNo",
+        "regNo",
+        "vehicleType",
+        "model",
+        "slot",
+        "contactPhone",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Maintenance payment receipt entry (main or allocated advance entry).",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the collector who recorded this payment.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "flatNo": {
+          "type": "string",
+          "description": "Flat number associated with this payment (e.g. E 101).",
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "rc": {
+          "type": "string",
+          "description": "Receipt number (e.g. EB-202611-001).",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "month": {
+          "type": "string",
+          "description": "Maintenance month covered by this entry (YYYY-MM).",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "amt": {
+          "type": "number",
+          "description": "Amount credited to this month in INR."
+        },
+        "tot": {
+          "type": "number",
+          "description": "Total maintenance amount paid in the receipt (including advance allocations)."
+        },
+        "adv": {
+          "type": "boolean",
+          "description": "True if this entry is an auto-allocated advance entry for a future month."
+        },
+        "advMonths": {
+          "type": "array",
+          "description": "Bounded list (max 36) of allocated advance entries formatted as YYYY-MM:amount."
+        },
+        "extra": {
+          "type": "number",
+          "description": "Optional extra fund collected in INR."
+        },
+        "pen": {
+          "type": "number",
+          "description": "Optional late payment penalty collected in INR."
+        },
+        "mode": {
+          "type": "string",
+          "description": "Payment mode.",
+          "enum": ["Cash", "UPI", "Cheque", "Bank"]
+        },
+        "date": {
+          "type": "string",
+          "description": "Payment date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "remark": {
+          "type": "string",
+          "description": "Optional remark.",
+          "maxLength": 200
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        }
+      },
+      "required": [
+        "ownerId",
+        "flatNo",
+        "rc",
+        "month",
+        "amt",
+        "tot",
+        "adv",
+        "advMonths",
+        "extra",
+        "pen",
+        "mode",
+        "date",
+        "remark",
+        "createdAt"
+      ]
+    },
+    "Expense": {
+      "title": "Expense",
+      "description": "Society monthly expense entry.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the collector who recorded this expense.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "month": {
+          "type": "string",
+          "description": "Maintenance month in YYYY-MM format.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Description of the expense.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "amt": {
+          "type": "number",
+          "description": "Expense amount in INR."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        }
+      },
+      "required": ["ownerId", "month", "title", "amt", "createdAt"]
+    },
+    "ReportSnapshot": {
+      "title": "ReportSnapshot",
+      "description": "Saved monthly report snapshot metadata and change signature.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the collector.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "month": {
+          "type": "string",
+          "description": "Maintenance month in YYYY-MM format.",
+          "minLength": 7,
+          "maxLength": 7,
+          "pattern": "^[0-9]{4}-[0-9]{2}$"
+        },
+        "amt": {
+          "type": "number",
+          "description": "Monthly maintenance rate captured in this snapshot."
+        },
+        "saved": {
+          "type": "string",
+          "description": "ISO timestamp string when saved.",
+          "minLength": 10,
+          "maxLength": 40
+        },
+        "sig": {
+          "type": "string",
+          "description": "Serialized signature to detect changes since snapshot.",
+          "maxLength": 50000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": ["ownerId", "month", "amt", "saved", "sig", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/societies/{societyId}": {
+      "schema": { "$ref": "#/entities/Society" },
+      "description": "Society workspace configuration and receipt counter scoped to an authenticated collector."
+    },
+    "/users/{userId}/societies/{societyId}/flats/{flatId}": {
+      "schema": { "$ref": "#/entities/Flat" },
+      "description": "Manually managed flat records grouped by floor."
+    },
+    "/users/{userId}/societies/{societyId}/vehicles/{vehicleId}": {
+      "schema": { "$ref": "#/entities/Vehicle" },
+      "description": "Resident vehicle and parking records linked to flats."
+    },
+    "/users/{userId}/societies/{societyId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Maintenance payment and advance allocation records belonging to the society."
+    },
+    "/users/{userId}/societies/{societyId}/expenses/{expenseId}": {
+      "schema": { "$ref": "#/entities/Expense" },
+      "description": "Monthly society expense entries."
+    },
+    "/users/{userId}/societies/{societyId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/ReportSnapshot" },
+      "description": "Saved monthly report snapshots keyed by YYYY-MM."
+    }
+  }
+}

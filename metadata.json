@@ -1,0 +1,6 @@
+{
+  "name": "E Block Maintenance",
+  "description": "Housing society maintenance collection register with 16 flat boxes, floor views, 1-tap instant payments, English & Gujarati WhatsApp receipts, expenses, monthly reports, box-pattern PDF exports, cloud sync, and JSON backup/restore.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
